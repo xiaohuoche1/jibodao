@@ -76,12 +76,11 @@ jobs:
 
           # 4) 清隐藏文件、改属主
           find /tmp/fix/root -name '.DS_Store' -delete
-          chown -R 0:0 /tmp/fix/root || true
 
           # 5) 重打包（版本号覆盖为纯数字，文件名带 scheme）
           VER=$(awk '/^Version:/{print $2}' /tmp/fix/root/DEBIAN/control | sed 's/.*:/:/')
           rm -f packages/*.deb
-          dpkg-deb -b /tmp/fix/root "packages/${PKG}_${VER}_${SCHEME}.deb"
+          dpkg-deb --root-owner-group -b /tmp/fix/root "packages/${PKG}_${VER}_${SCHEME}.deb"
 
       - name: 校验架构与签名
         run: |
@@ -96,7 +95,7 @@ jobs:
             otool -l "$f" | grep -c LC_CODE_SIGNATURE || true
           done
           echo "===== control"
-          cat /tmp/check/DEBIAN/control
+          dpkg-deb -I "$DEB" | sed -n '/Package/,/Description/p'
 
       - name: 上传产物
         uses: actions/upload-artifact@v4

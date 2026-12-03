@@ -14,7 +14,7 @@ JiBoDao_LDFLAGS = -Wl,-fixup_chains -Wl,-undefined,dynamic_lookup -Wl,-install_n
 include $(THEOS_MAKE_PATH)/tweak.mk
 
 BUNDLE_NAME = JiBoDaoPrefs
-JiBoDaoPrefs_FILES =
+JiBoDaoPrefs_FILES = JiBoDao/JBDPrefListController.m
 JiBoDaoPrefs_INSTALL_PATH = /Library/PreferenceBundles
 JiBoDaoPrefs_FRAMEWORKS = UIKit
 JiBoDaoPrefs_CFLAGS = -IJiBoDao/Headers -fobjc-arc -fno-exceptions -fno-rtti
